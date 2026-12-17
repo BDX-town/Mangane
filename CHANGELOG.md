@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## 1.26.1 (2026-12-17)
+
+
+### Bug Fixes
+
+* coming back to search page does not focus search input anymore ([#488](https://github.com/BDX-town/Mangane/issues/488)) ([2d90ec7](https://github.com/BDX-town/Mangane/commit/2d90ec768fed40d1e728bc3b937769f694bf45b3))
+
 ## 1.26.0 (2026-11-02)
 
 
