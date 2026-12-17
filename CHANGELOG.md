@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.26.3](https://github.com/BDX-town/Mangane/compare/v1.26.2...v1.26.3) (2026-12-17)
+
 ## 1.26.2 (2026-12-17)
 
 ## 1.26.1 (2026-12-17)
