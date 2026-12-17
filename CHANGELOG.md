@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## 1.26.1 (2026-12-17)
+
+
+### Bug Fixes
+
+* prevent report details blinking ([#490](https://github.com/BDX-town/Mangane/issues/490)) ([fb7bd60](https://github.com/BDX-town/Mangane/commit/fb7bd604718022a2ea93bea20c5374ef9e0ad90d))
+
 ## 1.26.0 (2026-11-02)
 
 
