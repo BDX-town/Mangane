@@ -4,7 +4,6 @@ import {
   Record as ImmutableRecord,
   fromJS,
 } from 'immutable';
-import trimStart from 'lodash/trimStart';
 
 import { toTailwind } from 'soapbox/utils/tailwind';
 import { generateAccent } from 'soapbox/utils/theme';
@@ -12,7 +11,6 @@ import { generateAccent } from 'soapbox/utils/theme';
 import type {
   PromoPanelItem,
   FooterItem,
-  CryptoAddress,
 } from 'soapbox/types/soapbox';
 
 const DEFAULT_COLORS = ImmutableMap<string, any>({
@@ -71,12 +69,6 @@ export const FooterItemRecord = ImmutableRecord({
   url: '',
 });
 
-export const CryptoAddressRecord = ImmutableRecord({
-  address: '',
-  note: '',
-  ticker: '',
-});
-
 export const SoapboxConfigRecord = ImmutableRecord({
   appleAppId: null,
   authProvider: '',
@@ -111,10 +103,6 @@ export const SoapboxConfigRecord = ImmutableRecord({
   verifiedIcon: '',
   verifiedCanEditName: false,
   displayFqn: true,
-  cryptoAddresses: ImmutableList<CryptoAddress>(),
-  cryptoDonatePanel: ImmutableMap({
-    limit: 1,
-  }),
   aboutPages: ImmutableMap<string, ImmutableMap<string, unknown>>(),
   mobilePages: ImmutableMap<string, ImmutableMap<string, unknown>>(),
   authenticatedProfile: true,
@@ -126,17 +114,6 @@ export const SoapboxConfigRecord = ImmutableRecord({
 }, 'SoapboxConfig');
 
 type SoapboxConfigMap = ImmutableMap<string, any>;
-
-const normalizeCryptoAddress = (address: unknown): CryptoAddress => {
-  return CryptoAddressRecord(ImmutableMap(fromJS(address))).update('ticker', ticker => {
-    return trimStart(ticker, '$').toLowerCase();
-  });
-};
-
-const normalizeCryptoAddresses = (soapboxConfig: SoapboxConfigMap): SoapboxConfigMap => {
-  const addresses = ImmutableList(soapboxConfig.get('cryptoAddresses'));
-  return soapboxConfig.set('cryptoAddresses', addresses.map(normalizeCryptoAddress));
-};
 
 const normalizeBrandColor = (soapboxConfig: SoapboxConfigMap): SoapboxConfigMap => {
   const brandColor = soapboxConfig.get('brandColor') || soapboxConfig.getIn(['colors', 'primary', '500']) || '';
@@ -190,7 +167,6 @@ export const normalizeSoapboxConfig = (soapboxConfig: Record<string, any>) => {
       normalizePromoPanel(soapboxConfig);
       normalizeFooterLinks(soapboxConfig);
       maybeAddMissingColors(soapboxConfig);
-      normalizeCryptoAddresses(soapboxConfig);
     }),
   );
 };

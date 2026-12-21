@@ -2849,40 +2849,6 @@
   {
     "descriptors": [
       {
-        "defaultMessage": "Click to see {count} {count, plural, one {wallet} other {wallets}}",
-        "id": "crypto_donate_panel.actions.view"
-      },
-      {
-        "defaultMessage": "Donate Cryptocurrency",
-        "id": "crypto_donate_panel.heading"
-      },
-      {
-        "defaultMessage": "{siteTitle} accepts cryptocurrency donations to fund our service. Thank you for your support!",
-        "id": "crypto_donate_panel.intro.message"
-      }
-    ],
-    "path": "app/soapbox/features/crypto_donate/components/crypto_donate_panel.json"
-  },
-  {
-    "descriptors": [
-      {
-        "defaultMessage": "Donate Cryptocurrency",
-        "id": "column.crypto_donate"
-      },
-      {
-        "defaultMessage": "Sending cryptocurrency donations",
-        "id": "crypto_donate.explanation_box.title"
-      },
-      {
-        "defaultMessage": "{siteTitle} accepts cryptocurrency donations. You may send a donation to any of the addresses below. Thank you for your support!",
-        "id": "crypto_donate.explanation_box.message"
-      }
-    ],
-    "path": "app/soapbox/features/crypto_donate/index.json"
-  },
-  {
-    "descriptors": [
-      {
         "defaultMessage": "Password",
         "id": "security.fields.password.label"
       },
@@ -5310,10 +5276,6 @@
       {
         "defaultMessage": "Copyright footer",
         "id": "soapbox_config.copyright_footer.meta_fields.label_placeholder"
-      },
-      {
-        "defaultMessage": "Number of items to display in the crypto homepage widget",
-        "id": "soapbox_config.crypto_donate_panel_limit.meta_fields.limit_placeholder"
       },
       {
         "defaultMessage": "URL",

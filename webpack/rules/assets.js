@@ -66,13 +66,6 @@ module.exports = [{
     filename: 'packs/icons/[name]-[contenthash:8][ext]',
   },
 }, {
-  test: /\.svg$/,
-  type: 'asset/resource',
-  include: resolve('node_modules', 'cryptocurrency-icons'),
-  generator: {
-    filename: 'packs/images/crypto/[name]-[contenthash:8][ext]',
-  },
-}, {
   test: /manifest.json$/,
   type: 'asset/resource',
   include: resolve('app'),

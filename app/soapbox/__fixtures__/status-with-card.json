@@ -36,8 +36,8 @@
         "value": "<a href=\"https://paypal.me/gleasonator\" rel=\"ugc\">https://paypal.me/gleasonator</a>"
       },
       {
-        "name": "$BTC",
-        "value": "bc1q9cx35adpm73aq2fw40ye6ts8hfxqzjr5unwg0n"
+        "name": "Website",
+        "value": "https://example.com"
       },
       {
         "name": "$ETH",
@@ -106,8 +106,8 @@
           "value": "https://paypal.me/gleasonator"
         },
         {
-          "name": "$BTC",
-          "value": "bc1q9cx35adpm73aq2fw40ye6ts8hfxqzjr5unwg0n"
+          "name": "Website",
+          "value": "https://example.com"
         },
         {
           "name": "$ETH",
@@ -139,19 +139,19 @@
     "author_name": "Alex Gleason",
     "author_url": "https://soapbox.pub/author/alex/",
     "blurhash": null,
-    "description": "On cryptocurrency I’ve always believed integrated donations would be a necessary part of the Fediverse. Admins do all the heavy lifting; it’s a thankless job. Meanwhile users want to help secure their new online home, but feel powerless to do so. I have been running an experimental payment platform based on Stripe alongside my Soapbox […]",
+    "description": "Read about the changes in this release of Soapbox FE.",
     "embed_url": null,
     "height": 338,
     "html": "",
     "image": "https://gleasonator.com/proxy/L2kUi5uxMdoC6LYYrnAdlJviPGQ/aHR0cHM6Ly9tZWRpYS5zb2FwYm94LnB1Yi91cGxvYWRzLzIwMjEvMDcvdi0xLTMtdGh1bWIucG5n/v-1-3-thumb.png",
     "provider_name": "Soapbox",
     "provider_url": "https://soapbox.pub",
-    "title": "Soapbox FE v1.3: The Crypto Release - Soapbox",
+    "title": "Soapbox FE v1.3: Release Notes - Soapbox",
     "type": "link",
-    "url": "https://soapbox.pub/blog/soapbox-fe-v1.3-cryptocurrency-release/",
+    "url": "https://soapbox.pub/blog/soapbox-fe-v1.3-release/",
     "width": 600
   },
-  "content": "<p>Soapbox FE v1.3 released. Read about it here: <a href=\"https://soapbox.pub/blog/soapbox-fe-v1.3-cryptocurrency-release/\">https://soapbox.pub/blog/soapbox-fe-v1.3-cryptocurrency-release/</a></p><p>Enjoy!</p>",
+  "content": "<p>Soapbox FE v1.3 released. Read about it here: <a href=\"https://soapbox.pub/blog/soapbox-fe-v1.3-release/\">https://soapbox.pub/blog/soapbox-fe-v1.3-release/</a></p><p>Enjoy!</p>",
   "created_at": "2021-07-02T20:49:39.000Z",
   "emojis": [],
   "favourited": false,
@@ -166,7 +166,7 @@
   "pinned": true,
   "pleroma": {
     "content": {
-      "text/plain": "Soapbox FE v1.3 released. Read about it here: https://soapbox.pub/blog/soapbox-fe-v1.3-cryptocurrency-release/Enjoy!"
+      "text/plain": "Soapbox FE v1.3 released. Read about it here: https://soapbox.pub/blog/soapbox-fe-v1.3-release/Enjoy!"
     },
     "conversation_id": "16496668",
     "direct_conversation_id": null,
