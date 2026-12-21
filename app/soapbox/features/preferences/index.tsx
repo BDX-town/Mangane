@@ -214,6 +214,10 @@ const Preferences = () => {
         <ListItem label={<FormattedMessage id='preferences.fields.autoload_timelines_label' defaultMessage='Automatically load new posts when scrolled to the top of the page' />}>
           <SettingToggle settings={settings} settingPath={['autoloadTimelines']} onChange={onToggleChange} />
         </ListItem>
+
+        <ListItem label={<FormattedMessage id='preferences.fields.pull_to_refresh_label' defaultMessage='Pull to refresh' />}>
+          <SettingToggle settings={settings} settingPath={['pullToRefresh']} onChange={onToggleChange} />
+        </ListItem>
       </List>
     </Form>
   );
