@@ -3,7 +3,6 @@ import { List as ImmutableList } from 'immutable';
 import React from 'react';
 import { createPortal } from 'react-dom';
 import ImmutablePureComponent from 'react-immutable-pure-component';
-import cursor from 'cursor';
 
 import AutosuggestEmoji, { Emoji } from 'soapbox/components/autosuggest_emoji';
 import Icon from 'soapbox/components/icon';

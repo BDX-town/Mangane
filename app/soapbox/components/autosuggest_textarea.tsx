@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import cursor from 'cursor';
+import curseur from 'curseur';
 import React, { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import ImmutablePureComponent from 'react-immutable-pure-component';
@@ -237,7 +237,7 @@ class AutosuggestTextarea extends ImmutablePureComponent<IAutosuggesteTextarea> 
     }
 
     const { top, left, width } = this.textarea.getBoundingClientRect();
-    const { y, height } = cursor.get(this.textarea, 'viewport');
+    const { y, height } = curseur.get(this.textarea, 'viewport');
 
     return {
       top: top + y + height,
