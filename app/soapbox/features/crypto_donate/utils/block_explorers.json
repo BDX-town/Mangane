@@ -22,5 +22,5 @@
   "vtc": "https://vtcblocks.com/address/{address}",
   "xmr": "https://monerohash.com/explorer/search?value={address}",
   "xrp": "https://xrpscan.com/account/{address}",
-  "zec": "https://zecblockexplorer.com/address/{address}"
+  "zec": "https://zecblock.com/address/{address}"
 }
