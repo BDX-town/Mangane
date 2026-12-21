@@ -116,6 +116,7 @@
     "cryptocurrency-icons": "^0.18.0",
     "css-loader": "^6.7.1",
     "cssnano": "^5.1.10",
+    "cursor": "git+https://codeberg.org/Clovis/cursor.git#0e38acace1a5ea1667bdf898115ed3f8ac3e4119",
     "detect-passive-events": "^2.0.0",
     "dom-to-image": "^2.6.0",
     "dotenv": "^8.0.0",

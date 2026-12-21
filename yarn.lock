@@ -7328,6 +7328,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cursor@git+https://codeberg.org/Clovis/cursor.git#0e38acace1a5ea1667bdf898115ed3f8ac3e4119":
+  version: 0.0.0
+  resolution: "cursor@https://codeberg.org/Clovis/cursor.git#commit=0e38acace1a5ea1667bdf898115ed3f8ac3e4119"
+  peerDependencies:
+    typescript: ^5
+  checksum: 10c0/e1f5db3a59a11b8aa90d999393ed52fdcfb8ebd141dc8faf2fbeba36798f4ca40b6a787f05cf9e9fbcd87625bb6635fdf1b222dd9389a019dba66f73794ef467
+  languageName: node
+  linkType: hard
+
 "d@npm:1, d@npm:^1.0.1, d@npm:^1.0.2":
   version: 1.0.2
   resolution: "d@npm:1.0.2"
@@ -13348,6 +13357,7 @@ __metadata:
     cryptocurrency-icons: "npm:^0.18.0"
     css-loader: "npm:^6.7.1"
     cssnano: "npm:^5.1.10"
+    cursor: "git+https://codeberg.org/Clovis/cursor.git#0e38acace1a5ea1667bdf898115ed3f8ac3e4119"
     danger: "npm:^11.0.7"
     detect-passive-events: "npm:^2.0.0"
     dom-to-image: "npm:^2.6.0"
