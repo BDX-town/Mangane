@@ -1,35 +1,77 @@
 name: Release
 
+# Manual only: Actions > Release > Run workflow
 on:
-  push:
-    branches: [ "main" ]
-    tags-ignore:
-      - '**'
-    
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
 jobs:
   release:
     runs-on: ubuntu-latest
-    if: startsWith(github.event.head_commit.message, 'chore(release):') != true
+    if: github.ref == 'refs/heads/main'
 
-    strategy:
-      matrix:
-        node-version: [18.x]
-    
     steps:
     - uses: actions/checkout@v3
       with:
+        # Personal token, so that pushing the tag triggers the GitHub Pages workflow
         token: ${{ secrets.PA }}
         fetch-depth: 0
 
-    - name: Use Node.js ${{ matrix.node-version }}
+    - name: Use Node.js 18.x
       uses: actions/setup-node@v3
       with:
-        node-version: ${{ matrix.node-version }}
+        node-version: 18.x
 
+    # Runs before the dependencies are installed, so that husky hooks are not active yet
     - name: Bump version
       run: |
+        git config --global core.autocrlf false
         git config --global user.name 'BDX.town'
         git config --global user.email 'BDX-town@users.noreply.github.com'
-        npx commit-and-tag-version
-        git push --follow-tag origin main
+        npx --yes commit-and-tag-version@12
+        echo "TAG=v$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
 
+    - name: Extract changelog since last published release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        LAST_TAG=$(gh release view --json tagName --jq '.tagName')
+        echo "Last published release: $LAST_TAG"
+
+        # Version titles are either "## 1.2.3 (date)" or "## [1.2.3](url) (date)"
+        awk -v last="${LAST_TAG#v}" '
+          index($0, "## " last " (") == 1 || index($0, "## [" last "](") == 1 { exit }
+          /^## / { started = 1 }
+          started { print }
+        ' CHANGELOG.md > "$RUNNER_TEMP/release_notes.md"
+
+        cat "$RUNNER_TEMP/release_notes.md"
+
+    - name: Build
+      run: |
+        corepack enable
+        yarn
+        export NODE_ENV=production
+        yarn build
+        mv static dist
+        zip -r static.zip dist
+
+    # Nothing is pushed until the build has succeeded
+    - name: Push version commit and tag
+      run: git push --atomic origin HEAD:main "$TAG"
+
+    - name: Publish release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh release create "$TAG" \
+          --verify-tag \
+          --latest \
+          --title "$TAG" \
+          --notes-file "$RUNNER_TEMP/release_notes.md" \
+          ./static.zip
