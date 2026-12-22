@@ -1,11 +1,11 @@
 {
   "404.html": "/Mangane/404.html",
   "__offline_serviceworker": "/Mangane/__offline_serviceworker",
-  "application.css": "/Mangane/packs/css/application-c2ad1319.css",
-  "application.css.map": "/Mangane/packs/css/application-c2ad1319.css.map",
+  "application.css": "/Mangane/packs/css/application-49f56a87.css",
+  "application.css.map": "/Mangane/packs/css/application-49f56a87.css.map",
   "application.eot": "/Mangane/packs/fonts/fa-solid-900-3c8c46bb.eot",
-  "application.js": "/Mangane/packs/js/application-e166c1e2f5377a761e99.js",
-  "application.js.map": "/Mangane/packs/js/application-e166c1e2f5377a761e99.js.map",
+  "application.js": "/Mangane/packs/js/application-a1ebd47f3bb646d0cc97.js",
+  "application.js.map": "/Mangane/packs/js/application-a1ebd47f3bb646d0cc97.js.map",
   "application.json": "/Mangane/manifest.json",
   "application.mp3": "/Mangane/packs/sounds/chat-ad2374f0.mp3",
   "application.oga": "/Mangane/packs/sounds/chat-bca16b82.oga",
@@ -17,8 +17,8 @@
   "application.woff2": "/Mangane/packs/fonts/inter-latin-200-normal-7b1cdef5.woff2",
   "base_polyfills.js": "/Mangane/packs/js/base_polyfills-bbb2d0b7c5b0cccd90ed.chunk.js",
   "base_polyfills.js.map": "/Mangane/packs/js/base_polyfills-bbb2d0b7c5b0cccd90ed.chunk.js.map",
-  "common.js": "/Mangane/packs/js/common-e919c309202931f3f5b0.js",
-  "common.js.map": "/Mangane/packs/js/common-e919c309202931f3f5b0.js.map",
+  "common.js": "/Mangane/packs/js/common-4f39797b591ab8b9fc91.js",
+  "common.js.map": "/Mangane/packs/js/common-4f39797b591ab8b9fc91.js.map",
   "common.svg": "/Mangane/packs/icons/photo-84fae838.svg",
   "date_picker.js": "/Mangane/packs/js/date_picker-c1dfb9f3b961dd24c9e1.chunk.js",
   "date_picker.js.map": "/Mangane/packs/js/date_picker-c1dfb9f3b961dd24c9e1.chunk.js.map",
@@ -26,11 +26,11 @@
     "application": {
       "assets": {
         "js": [
-          "/Mangane/packs/js/common-e919c309202931f3f5b0.js",
-          "/Mangane/packs/js/application-e166c1e2f5377a761e99.js"
+          "/Mangane/packs/js/common-4f39797b591ab8b9fc91.js",
+          "/Mangane/packs/js/application-a1ebd47f3bb646d0cc97.js"
         ],
         "css": [
-          "/Mangane/packs/css/application-c2ad1319.css"
+          "/Mangane/packs/css/application-49f56a87.css"
         ]
       }
     }
@@ -197,10 +197,10 @@
   "locale_cy-json.js": "/Mangane/packs/js/locale_cy-json-6a0c4a84b9300e09d316.chunk.js",
   "locale_da-json.js": "/Mangane/packs/js/locale_da-json-8e2936e6cd2b6d0c387e.chunk.js",
   "locale_de-json.js": "/Mangane/packs/js/locale_de-json-4c570fecca81e5118f9a.chunk.js",
-  "locale_defaultMessages-json.js": "/Mangane/packs/js/locale_defaultMessages-json-0da26ff30d9fd8be4297.chunk.js",
+  "locale_defaultMessages-json.js": "/Mangane/packs/js/locale_defaultMessages-json-ffcbe8385b777b434edf.chunk.js",
   "locale_el-json.js": "/Mangane/packs/js/locale_el-json-47392e2dc524dd3b076c.chunk.js",
   "locale_en-Shaw-json.js": "/Mangane/packs/js/locale_en-Shaw-json-d1fa85594b0bbaa42afb.chunk.js",
-  "locale_en-json.js": "/Mangane/packs/js/locale_en-json-beb9377de2e4b6635a9f.chunk.js",
+  "locale_en-json.js": "/Mangane/packs/js/locale_en-json-524dbe2427271a68a68a.chunk.js",
   "locale_eo-json.js": "/Mangane/packs/js/locale_eo-json-f74cc86223b8b52066be.chunk.js",
   "locale_es-AR-json.js": "/Mangane/packs/js/locale_es-AR-json-0036725b6951a26f4b75.chunk.js",
   "locale_es-json.js": "/Mangane/packs/js/locale_es-json-678f4f817229ce01295e.chunk.js",
@@ -208,7 +208,7 @@
   "locale_eu-json.js": "/Mangane/packs/js/locale_eu-json-b94f1ec83eb4c8d875b1.chunk.js",
   "locale_fa-json.js": "/Mangane/packs/js/locale_fa-json-700d5b584a09b5707a8c.chunk.js",
   "locale_fi-json.js": "/Mangane/packs/js/locale_fi-json-8d5d2b3727f2ef001aec.chunk.js",
-  "locale_fr-json.js": "/Mangane/packs/js/locale_fr-json-7505fa779be026ad5865.chunk.js",
+  "locale_fr-json.js": "/Mangane/packs/js/locale_fr-json-f83b5f0879c8eed8f533.chunk.js",
   "locale_ga-json.js": "/Mangane/packs/js/locale_ga-json-b832a1c72e442922d4f6.chunk.js",
   "locale_gl-json.js": "/Mangane/packs/js/locale_gl-json-ae234ffde250a499a53f.chunk.js",
   "locale_he-json.js": "/Mangane/packs/js/locale_he-json-2fcd8f46c6f7c2e452f7.chunk.js",
@@ -223,7 +223,7 @@
   "locale_ja-json.js": "/Mangane/packs/js/locale_ja-json-9ecad9a6e11b08ed4d83.chunk.js",
   "locale_ka-json.js": "/Mangane/packs/js/locale_ka-json-b80be17c3b333ae07cd8.chunk.js",
   "locale_kk-json.js": "/Mangane/packs/js/locale_kk-json-7067777f1ef2c66d2de3.chunk.js",
-  "locale_ko-json.js": "/Mangane/packs/js/locale_ko-json-0148e690ddacc4f67e10.chunk.js",
+  "locale_ko-json.js": "/Mangane/packs/js/locale_ko-json-40bf0cf3f2999b3c6141.chunk.js",
   "locale_lt-json.js": "/Mangane/packs/js/locale_lt-json-62ab802e5f78b85b23cb.chunk.js",
   "locale_lv-json.js": "/Mangane/packs/js/locale_lv-json-095f7dfb29eff99f011f.chunk.js",
   "locale_mk-json.js": "/Mangane/packs/js/locale_mk-json-f59886601b873ce03c27.chunk.js",
@@ -4715,8 +4715,8 @@
   "packs/js/206-f7ed45e8f783d1327f44.chunk.js.map": "/Mangane/packs/js/206-f7ed45e8f783d1327f44.chunk.js.map",
   "packs/js/207-ed5201a8a8dcb9dfef7b.chunk.js": "/Mangane/packs/js/207-ed5201a8a8dcb9dfef7b.chunk.js",
   "packs/js/207-ed5201a8a8dcb9dfef7b.chunk.js.map": "/Mangane/packs/js/207-ed5201a8a8dcb9dfef7b.chunk.js.map",
-  "packs/js/application-e166c1e2f5377a761e99.js.LICENSE.txt": "/Mangane/packs/js/application-e166c1e2f5377a761e99.js.LICENSE.txt",
-  "packs/js/common-e919c309202931f3f5b0.js.LICENSE.txt": "/Mangane/packs/js/common-e919c309202931f3f5b0.js.LICENSE.txt",
+  "packs/js/application-a1ebd47f3bb646d0cc97.js.LICENSE.txt": "/Mangane/packs/js/application-a1ebd47f3bb646d0cc97.js.LICENSE.txt",
+  "packs/js/common-4f39797b591ab8b9fc91.js.LICENSE.txt": "/Mangane/packs/js/common-4f39797b591ab8b9fc91.js.LICENSE.txt",
   "packs/js/extra_polyfills-9407987c0ba6f9b7662e.chunk.js.LICENSE.txt": "/Mangane/packs/js/extra_polyfills-9407987c0ba6f9b7662e.chunk.js.LICENSE.txt",
   "packs/sounds/boop.mp3": "/Mangane/packs/sounds/boop-36d29be1.mp3",
   "packs/sounds/boop.ogg": "/Mangane/packs/sounds/boop-bd6d6a6a.ogg",
