@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.28.0](https://github.com/BDX-town/Mangane/compare/v1.27.0...v1.28.0) (2026-12-22)
+
+
+### Features
+
+* suggestions now appear right under carret ([#494](https://github.com/BDX-town/Mangane/issues/494)) ([05d8e9b](https://github.com/BDX-town/Mangane/commit/05d8e9b1837c30eeda55278f54e61da6ec8fc2c5))
+
 ## [1.27.0](https://github.com/BDX-town/Mangane/compare/v1.26.3...v1.27.0) (2026-12-22)
 
 
