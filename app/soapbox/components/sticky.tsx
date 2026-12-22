@@ -1,16 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
+import getScrollParent from 'soapbox/utils/scroll_parent';
+
 interface ISticky {
     className?: string,
     stickyClassName?: string,
     children: React.ReactElement,
-}
-
-function findNearestScrollableAncestor(el: HTMLElement) {
-  if (!el) return undefined;
-  const styles = getComputedStyle(el);
-  if ((styles.overflowY === 'auto' || styles.overflowY === 'scroll')) return el;
-  return findNearestScrollableAncestor(el.parentElement);
 }
 
 const Sticky: React.FC<ISticky> = ({ className, stickyClassName, children }) => {
@@ -43,7 +38,7 @@ const Sticky: React.FC<ISticky> = ({ className, stickyClassName, children }) => 
   }, [onSticky]);
 
   useEffect(() => {
-    const ancestor = findNearestScrollableAncestor(root.current);
+    const ancestor = getScrollParent(root.current);
     ancestor.addEventListener('scroll', onScroll, { passive: true });
     lastScrollTop.current = ancestor.scrollTop;
 

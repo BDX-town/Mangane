@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import { List as ImmutableList, OrderedSet as ImmutableOrderedSet } from 'immutable';
 import { debounce } from 'lodash';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { HotKeys } from 'react-hotkeys';
 import { defineMessages, useIntl } from 'react-intl';
 import { useHistory } from 'react-router-dom';
@@ -40,6 +40,7 @@ import PendingStatus from 'soapbox/features/ui/components/pending_status';
 import { useAppDispatch, useAppSelector, useSettings } from 'soapbox/hooks';
 import { makeGetStatus } from 'soapbox/selectors';
 import scrollIntoViewAndFocus from 'soapbox/utils/scroll_into_view';
+import getScrollParent from 'soapbox/utils/scroll_parent';
 import { defaultMediaVisibility, textForScreenReader } from 'soapbox/utils/status';
 
 import ComposeFormContainer from '../compose/containers/compose_form_container';
@@ -168,12 +169,11 @@ const Thread: React.FC<IThread> = (props) => {
   // fonction to load more context
   const [next, setNext] = useState<string>();
 
-  const node = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   // ruisseau scroller
   const [scroller, setScroller] = useState<HTMLElement>(null);
-  // box size for the 'fake' status shown during loading to avoid jumps
-  const [actualStatusNode, setActualStatusNode] = useState<{ top: number, left: number, width: number, height: number} | undefined>(undefined);
+  // position of the main status on screen right before the context replaces the placeholders
+  const savedPosition = useRef<{ id: string, top: number } | null>(null);
 
 
   const handleToggleMediaVisibility = useCallback(() => {
@@ -372,7 +372,6 @@ const Thread: React.FC<IThread> = (props) => {
     }
   }, [actualStatus, history]);
 
-  const [seeking, setSeeking] = useState(false);
 
   const renderTombstone = useCallback((id: string, index: number) => {
     return (
@@ -456,6 +455,8 @@ const Thread: React.FC<IThread> = (props) => {
     } catch (e) {
       console.error(e);
     } finally {
+      const top = statusRef.current?.getBoundingClientRect().top;
+      savedPosition.current = top === undefined ? null : { id: props.params.statusId, top };
       setReady(true);
     }
   }, [dispatch, props.params.statusId]);
@@ -480,47 +481,21 @@ const Thread: React.FC<IThread> = (props) => {
 
   const handleLoadMoreDebounced = useMemo(() => debounce(handleLoadMore, 300, { leading: true }), [handleLoadMore]);
 
-  const renderAncestors = useCallback(() => {
-    // if we have the context, let's show it
-    if (ready && ancestorsIds.size > 0) {
-      return renderChildren(ancestorsIds, 0).toArray();
-    }
-    return [];
-  }, [ready, ancestorsIds, renderChildren]);
-
-  const renderDescendants = useCallback(() => {
-    // if we have the context, let's show it
-    if (ready) {
-      if (descendantsIds.size > 0) return renderChildren(descendantsIds, ancestorsIds.size + 1).toArray();
-      return [];
-    }
-    // context is not fully loaded and either we dont have actual status
-    if (!actualStatus) return [<PlaceholderStatus />];
-    // or it has replies
-    return new Array(actualStatus.replies_count).fill(undefined).map(() => <PlaceholderStatus />);
-  }, [ready, actualStatus, renderChildren, descendantsIds, ancestorsIds.size]);
-
-
-  // when actual status is loaded and show we capture it's position and size to show a 'fake' status over the actual thread
-  // to hide scroll 'jumps'
-  useEffect(() => {
-    if (!actualStatus || !actualStatus.in_reply_to_id) return;
-    const rect = {
-      top:  (statusRef.current?.getBoundingClientRect().top - node.current?.getBoundingClientRect().top) * -1,
-      left: node.current?.getBoundingClientRect().left,
-      width: node.current?.getBoundingClientRect().width,
-      height: node.current?.getBoundingClientRect().height,
-    };
-    setActualStatusNode(rect);
-  }, [actualStatus]);
-
+  useLayoutEffect(() => {
+    const saved = savedPosition.current;
+    if (!ready || !scroller || !statusRef.current || saved?.id !== props.params.statusId) return;
+    const parent = getScrollParent(scroller.parentElement) || scroller;
+    parent.scrollTop += statusRef.current.getBoundingClientRect().top - saved.top;
+    // only when the list is remounted, not when navigating inside a loaded thread
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, scroller]);
 
   const renderActualStatus = useCallback(() => {
     // we dont have actual status yet
-    if (!actualStatus) return [<PlaceholderStatus />];
+    if (!actualStatus) return [<PlaceholderStatus key='status' />];
     return [(
-      <>
-        <div className={classNames('thread__detailed-status')} key={actualStatus.id}>
+      <React.Fragment key={actualStatus.id}>
+        <div className={classNames('thread__detailed-status pt-4')}>
           <HotKeys handlers={handlers}>
             <div
               ref={statusRef}
@@ -555,9 +530,19 @@ const Thread: React.FC<IThread> = (props) => {
             </div>
           </>
         }
-      </>
+      </React.Fragment>
     )];
   }, [actualStatus, ancestorsIds.size, handleComposeSubmit, handleOpenCompareHistoryModal, handleOpenMedia, handleOpenVideo, handleToggleHidden, handleToggleMediaVisibility, handleTranslate, handlers, intl, me, onDeleteStatus, ready, showMedia]);
+
+  const content = useMemo(() => {
+    if (!ready) {
+      const before = actualStatus?.in_reply_to_id ? [<PlaceholderStatus key='before' />] : [];
+      const after = Array.from({ length: actualStatus?.replies_count || 0 }, (_, i) => <PlaceholderStatus key={`after-${i}`} />);
+
+      return [...before, ...renderActualStatus(), ...after];
+    }
+    return [...renderChildren(ancestorsIds, 0).toArray(), ...renderActualStatus(), ...renderChildren(descendantsIds, ancestorsIds.size + 1).toArray()];
+  }, [actualStatus?.in_reply_to_id, actualStatus?.replies_count, ancestorsIds, descendantsIds, ready, renderActualStatus, renderChildren]);
 
   if (!actualStatus && ready) {
     // this need to be kept separate from children as it carries its own column
@@ -574,30 +559,21 @@ const Thread: React.FC<IThread> = (props) => {
         </div>
       </Sticky>
       <PullToRefresh onRefresh={handleRefresh}>
-        <div ref={node} className={`thread ${(seeking || (!ready && actualStatus && actualStatusNode)) ? 'opacity-0' : 'opacity-100'}`}>
+        <div className='thread'>
           <ScrollableList
+            key={ready ? 'ready' : 'loading'}
             ref={setScroller}
-            onSeeking={setSeeking}
             hasMore={!!next}
             onLoadMore={handleLoadMoreDebounced}
             placeholderComponent={() => <PlaceholderStatus />}
-            start={ready && ancestorsIds.size > 0 ? ancestorsIds.size : undefined}
           >
             {
-              [...renderAncestors(), ...renderActualStatus(), ...renderDescendants()]
+              content
             }
           </ScrollableList>
         </div>
-        {
-          // this is the fake status show to hide jumps while still allowing the reader to read
-          actualStatusNode && (seeking || !ready) && (
-            <div className={'fixed thread'} style={{ top: `${actualStatusNode.top}px`, left: `${actualStatusNode.left}px`, width: `${actualStatusNode.width}px`, minHeight: `${actualStatusNode.height}px` }}>
-              {renderActualStatus()}
-              <PlaceholderStatus />
-            </div>
-          )
-        }
         {!me && <ThreadLoginCta />}
+        {actualStatus?.in_reply_to_id && <div style={{ height: '100vh' }} />}
       </PullToRefresh>
     </Column>
   );
