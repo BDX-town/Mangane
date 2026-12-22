@@ -4,8 +4,8 @@
   "application.css": "/Mangane/packs/css/application-c1e0765e.css",
   "application.css.map": "/Mangane/packs/css/application-c1e0765e.css.map",
   "application.eot": "/Mangane/packs/fonts/fa-solid-900-3c8c46bb.eot",
-  "application.js": "/Mangane/packs/js/application-bf0904241258e36e67d1.js",
-  "application.js.map": "/Mangane/packs/js/application-bf0904241258e36e67d1.js.map",
+  "application.js": "/Mangane/packs/js/application-d46e0c45a2c70d6e6a18.js",
+  "application.js.map": "/Mangane/packs/js/application-d46e0c45a2c70d6e6a18.js.map",
   "application.json": "/Mangane/manifest.json",
   "application.mp3": "/Mangane/packs/sounds/chat-ad2374f0.mp3",
   "application.oga": "/Mangane/packs/sounds/chat-bca16b82.oga",
@@ -27,7 +27,7 @@
       "assets": {
         "js": [
           "/Mangane/packs/js/common-a7776875a401a227e2cc.js",
-          "/Mangane/packs/js/application-bf0904241258e36e67d1.js"
+          "/Mangane/packs/js/application-d46e0c45a2c70d6e6a18.js"
         ],
         "css": [
           "/Mangane/packs/css/application-c1e0765e.css"
@@ -4715,7 +4715,7 @@
   "packs/js/206-4e006a140671b5d7b7a8.chunk.js.map": "/Mangane/packs/js/206-4e006a140671b5d7b7a8.chunk.js.map",
   "packs/js/207-b69d11f32a512357523b.chunk.js": "/Mangane/packs/js/207-b69d11f32a512357523b.chunk.js",
   "packs/js/207-b69d11f32a512357523b.chunk.js.map": "/Mangane/packs/js/207-b69d11f32a512357523b.chunk.js.map",
-  "packs/js/application-bf0904241258e36e67d1.js.LICENSE.txt": "/Mangane/packs/js/application-bf0904241258e36e67d1.js.LICENSE.txt",
+  "packs/js/application-d46e0c45a2c70d6e6a18.js.LICENSE.txt": "/Mangane/packs/js/application-d46e0c45a2c70d6e6a18.js.LICENSE.txt",
   "packs/js/common-a7776875a401a227e2cc.js.LICENSE.txt": "/Mangane/packs/js/common-a7776875a401a227e2cc.js.LICENSE.txt",
   "packs/js/extra_polyfills-23dad288a23252b55bc3.chunk.js.LICENSE.txt": "/Mangane/packs/js/extra_polyfills-23dad288a23252b55bc3.chunk.js.LICENSE.txt",
   "packs/sounds/boop.mp3": "/Mangane/packs/sounds/boop-36d29be1.mp3",
