@@ -1,6 +1,7 @@
-import Portal from '@reach/portal';
 import classNames from 'classnames';
-import React from 'react';
+import curseur from 'curseur';
+import React, { ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import ImmutablePureComponent from 'react-immutable-pure-component';
 import Textarea from 'react-textarea-autosize';
 
@@ -53,6 +54,7 @@ interface IAutosuggesteTextarea {
   onFocus: () => void,
   onBlur?: () => void,
   condensed?: boolean,
+  children?: ReactNode,
 }
 
 class AutosuggestTextarea extends ImmutablePureComponent<IAutosuggesteTextarea> {
@@ -234,10 +236,11 @@ class AutosuggestTextarea extends ImmutablePureComponent<IAutosuggesteTextarea> 
       return {};
     }
 
-    const { top, height, left, width } = this.textarea.getBoundingClientRect();
+    const { top, left, width } = this.textarea.getBoundingClientRect();
+    const { y, height } = curseur.get(this.textarea, 'viewport');
 
     return {
-      top: top + height,
+      top: top + y + height,
       left,
       width,
     };
@@ -252,51 +255,55 @@ class AutosuggestTextarea extends ImmutablePureComponent<IAutosuggesteTextarea> 
       style.direction = 'rtl';
     }
 
-    return [
-      <div key='textarea'>
-        <div className='relative'>
-          <label>
-            <span style={{ display: 'none' }}>{placeholder}</span>
+    return (
+      <>
+        <div key='textarea'>
+          <div className='relative'>
+            <label>
+              <span style={{ display: 'none' }}>{placeholder}</span>
 
-            <Textarea
-              ref={this.setTextarea}
-              className={classNames('transition-[min-height] motion-reduce:transition-none dark:bg-slate-800 px-0 border-0 text-gray-800 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 resize-none w-full focus:shadow-none focus:border-0 focus:ring-0', {
-                'min-h-[40px]': condensed,
-                'min-h-[100px]': !condensed,
+              <Textarea
+                ref={this.setTextarea}
+                className={classNames('transition-[min-height] motion-reduce:transition-none dark:bg-slate-800 px-0 border-0 text-gray-800 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 resize-none w-full focus:shadow-none focus:border-0 focus:ring-0', {
+                  'min-h-[40px]': condensed,
+                  'min-h-[100px]': !condensed,
+                })}
+                id={id}
+                disabled={disabled}
+                placeholder={placeholder}
+                autoFocus={autoFocus}
+                value={value}
+                onChange={this.onChange}
+                onKeyDown={this.onKeyDown}
+                onKeyUp={onKeyUp}
+                onFocus={this.onFocus}
+                onBlur={this.onBlur}
+                onPaste={this.onPaste}
+                style={style as any}
+                aria-autocomplete='list'
+              />
+            </label>
+          </div>
+
+          {children}
+        </div>
+        {
+          createPortal(
+            <div
+              style={this.setPortalPosition()}
+              className={classNames({
+                'fixed shadow bg-white dark:bg-slate-900 rounded-lg space-y-0 overflow-hidden mt-1': true,
+                hidden: suggestionsHidden || suggestions.isEmpty(),
+                block: !suggestionsHidden && !suggestions.isEmpty(),
               })}
-              id={id}
-              disabled={disabled}
-              placeholder={placeholder}
-              autoFocus={autoFocus}
-              value={value}
-              onChange={this.onChange}
-              onKeyDown={this.onKeyDown}
-              onKeyUp={onKeyUp}
-              onFocus={this.onFocus}
-              onBlur={this.onBlur}
-              onPaste={this.onPaste}
-              style={style as any}
-              aria-autocomplete='list'
-            />
-          </label>
-        </div>
-
-        {children}
-      </div>,
-
-      <Portal key='portal'>
-        <div
-          style={this.setPortalPosition()}
-          className={classNames({
-            'fixed z-1000 shadow bg-white dark:bg-slate-900 rounded-lg py-1 space-y-0': true,
-            hidden: suggestionsHidden || suggestions.isEmpty(),
-            block: !suggestionsHidden && !suggestions.isEmpty(),
-          })}
-        >
-          {suggestions.map(this.renderSuggestion)}
-        </div>
-      </Portal>,
-    ];
+            >
+              {suggestions.map(this.renderSuggestion)}
+            </div>,
+            document.body,
+          )
+        }
+      </>
+    );
   }
 
 }
