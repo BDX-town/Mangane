@@ -112,3 +112,9 @@ noscript {
 div[data-viewport-type="window"] {
   position: static !important;
 }
+
+// Block the browser's native pull to refresh, which would reload the page
+html,
+body {
+  overscroll-behavior-y: contain;
+}

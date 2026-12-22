@@ -4852,6 +4852,10 @@
         "id": "preferences.fields.autoload_timelines_label"
       },
       {
+        "defaultMessage": "Pull to refresh",
+        "id": "preferences.fields.pull_to_refresh_label"
+      },
+      {
         "defaultMessage": "Automatically load more items when scrolled to the bottom of the page",
         "id": "preferences.fields.autoload_more_label"
       }
