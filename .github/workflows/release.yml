@@ -1,6 +1,5 @@
 name: Release
 
-# Manual only: Actions > Release > Run workflow
 on:
   workflow_dispatch:
 
@@ -18,7 +17,6 @@ jobs:
     steps:
     - uses: actions/checkout@v3
       with:
-        # Personal token, so that pushing the tag triggers the GitHub Pages workflow
         token: ${{ secrets.PA }}
         fetch-depth: 0
 
@@ -27,7 +25,6 @@ jobs:
       with:
         node-version: 18.x
 
-    # Runs before the dependencies are installed, so that husky hooks are not active yet
     - name: Bump version
       run: |
         git config --global core.autocrlf false
@@ -36,12 +33,13 @@ jobs:
         npx --yes commit-and-tag-version@12
         echo "TAG=v$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
 
-    - name: Extract changelog since last published release
+    - name: Extract changelog since last stable release
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
+        # Returns the latest release, ignoring drafts and prereleases
         LAST_TAG=$(gh release view --json tagName --jq '.tagName')
-        echo "Last published release: $LAST_TAG"
+        echo "Last stable release: $LAST_TAG"
 
         # Version titles are either "## 1.2.3 (date)" or "## [1.2.3](url) (date)"
         awk -v last="${LAST_TAG#v}" '
@@ -61,17 +59,16 @@ jobs:
         mv static dist
         zip -r static.zip dist
 
-    # Nothing is pushed until the build has succeeded
     - name: Push version commit and tag
       run: git push --atomic origin HEAD:main "$TAG"
 
-    - name: Publish release
+    - name: Publish prerelease
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         gh release create "$TAG" \
           --verify-tag \
-          --latest \
+          --prerelease \
           --title "$TAG" \
           --notes-file "$RUNNER_TEMP/release_notes.md" \
           ./static.zip
