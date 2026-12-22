@@ -127,8 +127,8 @@ const Status: React.FC<IStatus> = (props) => {
   }, [actualStatus, dispatch, intl]);
 
   const handleHotkeyFavourite = useCallback((): void => {
-    toggleFavourite(actualStatus);
-  }, [actualStatus]);
+    dispatch(toggleFavourite(actualStatus));
+  }, [actualStatus, dispatch]);
 
   const handleHotkeyBoost = useCallback((e?: KeyboardEvent): void => {
     const modalReblog = () => dispatch(toggleReblog(actualStatus));
