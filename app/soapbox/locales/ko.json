@@ -426,7 +426,7 @@
   "edit_password.header": "비밀번호 변경",
   "edit_profile.error": "프로필을 업데이트하지 못했습니다",
   "edit_profile.fields.accepts_email_list_label": "뉴스레터 구독",
-  "edit_profile.fields.avatar_label": "프로필 사진",
+  "edit_profile.fields.avatar_label": "아바타",
   "edit_profile.fields.bio_label": "소개",
   "edit_profile.fields.bio_placeholder": "자신을 소개해 주세요.",
   "edit_profile.fields.birthday_label": "생일",
