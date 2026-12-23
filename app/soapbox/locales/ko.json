@@ -860,6 +860,7 @@
   "preferences.fields.missing_description_modal_label": "미디어 설명 없이 게시하기 전에 확인 대화상자 표시",
   "preferences.fields.post_language": "기본 게시 언어",
   "preferences.fields.privacy_label": "기본 게시 공개 범위",
+  "preferences.fields.pull_to_refresh_label": "당겨서 새로고침",
   "preferences.fields.reduce_motion_label": "애니메이션 움직임 줄이기",
   "preferences.fields.system_font_label": "시스템 기본 글꼴 사용",
   "preferences.fields.theme": "테마",
