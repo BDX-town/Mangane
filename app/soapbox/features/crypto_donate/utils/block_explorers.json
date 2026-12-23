@@ -14,6 +14,7 @@
   "link": "https://etherscan.io/address/{address}",
   "ltc": "https://litecoinblockexplorer.net/address/{address}",
   "mkr": "https://etherscan.io/address/{address}",
+  "nano": "https://nanexplorer.com/nano/account/{address}",
   "oxt": "https://etherscan.io/address/{address}",
   "sushi": "https://etherscan.io/address/{address}",
   "ubq": "https://ubiqscan.io/address/{address}",
@@ -21,6 +22,7 @@
   "usdc": "https://etherscan.io/address/{address}",
   "vtc": "https://vtcblocks.com/address/{address}",
   "xmr": "https://monerohash.com/explorer/search?value={address}",
+  "xno": "https://nanexplorer.com/nano/account/{address}",
   "xrp": "https://xrpscan.com/account/{address}",
   "zec": "https://zecblockexplorer.com/address/{address}"
 }
