@@ -435,7 +435,7 @@
   "edit_profile.fields.discoverable_label": "계정 발견 허용",
   "edit_profile.fields.display_name_label": "표시 이름",
   "edit_profile.fields.display_name_placeholder": "이름",
-  "edit_profile.fields.header_label": "헤더 사진",
+  "edit_profile.fields.header_label": "헤더",
   "edit_profile.fields.hide_network_label": "네트워크 숨기기",
   "edit_profile.fields.location_label": "위치",
   "edit_profile.fields.location_placeholder": "위치",
