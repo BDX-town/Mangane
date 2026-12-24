@@ -34,7 +34,7 @@ export const PLEROMA = 'Pleroma';
 export const AKKOMA = 'Akkoma';
 
 /**
- * Mitra, a Rust backend with deep Ethereum integrations.
+ * Mitra, a federated social server written in Rust.
  * @see {@link https://codeberg.org/silverpill/mitra}
  */
 export const MITRA = 'Mitra';

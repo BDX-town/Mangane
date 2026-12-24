@@ -29,8 +29,8 @@
         "value": "<a href=\"https://paypal.me/gleasonator\" rel=\"ugc\">https://paypal.me/gleasonator</a>"
       },
       {
-        "name": "$BTC",
-        "value": "bc1q9cx35adpm73aq2fw40ye6ts8hfxqzjr5unwg0n"
+        "name": "Website",
+        "value": "https://example.com"
       },
       {
         "name": "$ETH",
@@ -100,8 +100,8 @@
           "value": "https://paypal.me/gleasonator"
         },
         {
-          "name": "$BTC",
-          "value": "bc1q9cx35adpm73aq2fw40ye6ts8hfxqzjr5unwg0n"
+          "name": "Website",
+          "value": "https://example.com"
         },
         {
           "name": "$ETH",

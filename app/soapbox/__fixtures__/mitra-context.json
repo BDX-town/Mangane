@@ -17,8 +17,7 @@
       "followers_count": 1,
       "following_count": 1,
       "statuses_count": 3,
-      "source": null,
-      "wallet_address": null
+      "source": null
     },
     "content": "<span class=\"h-card\"><a class=\"u-url mention\" href=\"https://mitra.social/users/silverpill\">@silverpill</a></span> sup!",
     "in_reply_to_id": null,
@@ -78,8 +77,7 @@
       "followers_count": 27,
       "following_count": 15,
       "statuses_count": 110,
-      "source": null,
-      "wallet_address": null
+      "source": null
     },
     "content": "<span class=\"h-card\"><a class=\"u-url mention\" href=\"https://mitra.social/users/alex\">@alex</a></span> welcome",
     "in_reply_to_id": "017ed503-bc96-301a-e871-2c23b30ddd05",

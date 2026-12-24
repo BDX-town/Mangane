@@ -85,7 +85,6 @@ import {
   ServerInfo,
   Dashboard,
   ModerationLog,
-  CryptoDonate,
   ScheduledStatuses,
   UserIndex,
   FederationRestrictions,
@@ -155,8 +154,7 @@ const SwitchingColumnsArea: React.FC = ({ children }: { children: ReactNode }) =
 
   const configuration = useAppSelector((state) => state.admin.get('configs'));
   const isLdapEnabled = React.useMemo(() => ConfigDB.find(configuration, ':pleroma', ':ldap')?.get('value').find((e) => e.get('tuple').get(0) === ':enabled')?.getIn(['tuple', 1]), [configuration]);
-  const { authenticatedProfile, cryptoAddresses } = useSoapboxConfig();
-  const hasCrypto = cryptoAddresses.size > 0;
+  const { authenticatedProfile } = useSoapboxConfig();
 
   // NOTE: Mastodon and Pleroma route some basenames to the backend.
   // When adding new routes, use a basename that does NOT conflict
@@ -298,7 +296,6 @@ const SwitchingColumnsArea: React.FC = ({ children }: { children: ReactNode }) =
       <WrappedRoute path='/error/network' developerOnly page={EmptyPage} component={() => new Promise((_resolve, reject) => reject())} content={children} />
       <WrappedRoute path='/error' developerOnly page={EmptyPage} component={IntentionalError} content={children} />
 
-      {hasCrypto && <WrappedRoute path='/donate/crypto' publicRoute page={DefaultPage} component={CryptoDonate} content={children} />}
       {features.federating && <WrappedRoute path='/federation_restrictions' publicRoute page={DefaultPage} component={FederationRestrictions} content={children} />}
 
       <WrappedRoute path='/share' page={DefaultPage} component={Share} content={children} exact />
