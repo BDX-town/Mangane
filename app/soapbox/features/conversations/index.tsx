@@ -16,6 +16,7 @@ import ConversationsSearch from './components/conversations_search';
 const messages = defineMessages({
   title: { id: 'column.direct', defaultMessage: 'Conversations' },
   searchPlaceholder: { id: 'direct.search_placeholder', defaultMessage: 'Send a message to…' },
+  newConversation: { id: 'conversations.new', defaultMessage: 'New conversation' },
 });
 
 const ConversationsTimeline = () => {
@@ -57,7 +58,7 @@ const ConversationsTimeline = () => {
             <Icon
               src={require('@tabler/icons/message-circle.svg')}
             />
-            Nouvelle conversation
+            {intl.formatMessage(messages.newConversation)}
           </Button>
         </div>
         <div className='flex flex-col gap-3'>
