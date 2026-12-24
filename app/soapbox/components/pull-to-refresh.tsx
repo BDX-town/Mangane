@@ -2,6 +2,7 @@ import React, { ReactNode, useCallback } from 'react';
 import PTRComponent from 'react-simple-pull-to-refresh';
 
 import { Spinner } from 'soapbox/components/ui';
+import { useSettings } from 'soapbox/hooks';
 
 interface IPullToRefresh {
   onRefresh?: () => Promise<any>;
@@ -15,6 +16,8 @@ interface IPullToRefresh {
  * Wrapper around a third-party PTR component with Soapbox defaults.
  */
 const PullToRefresh: React.FC<IPullToRefresh> = ({ children, onRefresh, ...rest }): JSX.Element => {
+  const enabled = !!useSettings().get('pullToRefresh');
+
   const handleRefresh = useCallback(() => {
     if (onRefresh) {
       return onRefresh();
@@ -27,6 +30,7 @@ const PullToRefresh: React.FC<IPullToRefresh> = ({ children, onRefresh, ...rest 
   return (
     <PTRComponent
       onRefresh={handleRefresh}
+      isPullable={enabled}
       pullingContent={<></>}
       // `undefined` will fallback to the default, while `<></>` will render nothing
       refreshingContent={onRefresh ? <Spinner size={30} withText={false} /> : <></>}

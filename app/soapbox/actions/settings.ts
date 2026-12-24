@@ -48,6 +48,7 @@ const defaultSettings = ImmutableMap({
   showExplanationBox: true,
   explanationBox: true,
   autoloadTimelines: true,
+  pullToRefresh: true,
 
   systemFont: false,
   dyslexicFont: false,

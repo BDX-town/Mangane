@@ -8,8 +8,8 @@ import { useAppDispatch, useAppSelector } from 'soapbox/hooks';
 import { makeGetAccount } from 'soapbox/selectors';
 
 const messages = defineMessages({
-  placeholder: { id: 'conversations.search_placeholder', defaultMessage: 'Filtrer par participant…' },
-  remove: { id: 'conversations.search_remove', defaultMessage: 'Retirer {name} du filtre' },
+  placeholder: { id: 'conversations.search_placeholder', defaultMessage: 'Filter by participant…' },
+  remove: { id: 'conversations.search_remove', defaultMessage: 'Remove {name} from filter' },
 });
 
 const getAccount = makeGetAccount();

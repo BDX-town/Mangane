@@ -1,7 +1,7 @@
-import Portal from '@reach/portal';
 import classNames from 'classnames';
 import { List as ImmutableList } from 'immutable';
 import React from 'react';
+import { createPortal } from 'react-dom';
 import ImmutablePureComponent from 'react-immutable-pure-component';
 
 import AutosuggestEmoji, { Emoji } from 'soapbox/components/autosuggest_emoji';
@@ -58,7 +58,6 @@ interface IAutosuggestInput extends Pick<React.HTMLAttributes<HTMLInputElement>,
   searchTokens: string[],
   maxLength?: number,
   menu?: Menu,
-  resultsPosition: string,
 }
 
 export default class AutosuggestInput extends ImmutablePureComponent<IAutosuggestInput> {
@@ -67,7 +66,6 @@ export default class AutosuggestInput extends ImmutablePureComponent<IAutosugges
     autoFocus: false,
     autoSelect: true,
     searchTokens: ImmutableList(['@', ':', '#']),
-    resultsPosition: 'below',
   };
 
   getFirstIndex = () => {
@@ -274,13 +272,9 @@ export default class AutosuggestInput extends ImmutablePureComponent<IAutosugges
       return {};
     }
 
-    const { top, height, left, width } = this.input.getBoundingClientRect();
+    const { top, left, width, height } = this.input.getBoundingClientRect();
 
-    if (this.props.resultsPosition === 'below') {
-      return { left, width, top: top + height };
-    }
-
-    return { left, width, top, transform: 'translate(0, -100%)' };
+    return { left, width, top: top + height };
   }
 
   render() {
@@ -294,49 +288,54 @@ export default class AutosuggestInput extends ImmutablePureComponent<IAutosugges
       style.direction = 'rtl';
     }
 
-    return [
-      <div key='input' className='relative w-full'>
-        <label className='sr-only'>{placeholder}</label>
+    return (
+      <>
+        <div key='input' className='relative w-full'>
+          <label className='sr-only'>{placeholder}</label>
 
-        <input
-          type='text'
-          className={classNames({
-            'block w-full sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-gray-500 focus:ring-primary-500 focus:border-primary-500': true,
-          }, className)}
-          ref={this.setInput}
-          disabled={disabled}
-          placeholder={placeholder}
-          autoFocus={autoFocus}
-          value={value}
-          onChange={this.onChange}
-          onKeyDown={this.onKeyDown}
-          onKeyUp={onKeyUp}
-          onFocus={this.onFocus}
-          onBlur={this.onBlur}
-          style={style}
-          aria-autocomplete='list'
-          id={id}
-          maxLength={maxLength}
-          data-testid='autosuggest-input'
-        />
-      </div>,
-      <Portal key='portal'>
-        <div
-          style={this.setPortalPosition()}
-          className={classNames({
-            'fixed w-full z-[1001] shadow bg-white dark:bg-slate-800 rounded-lg py-1': true,
-            hidden: !visible,
-            block: visible,
-          })}
-        >
-          <div className='space-y-0.5'>
-            {suggestions.map(this.renderSuggestion)}
-          </div>
-
-          {this.renderMenu()}
+          <input
+            type='text'
+            className={classNames({
+              'block w-full sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-gray-500 focus:ring-primary-500 focus:border-primary-500': true,
+            }, className)}
+            ref={this.setInput}
+            disabled={disabled}
+            placeholder={placeholder}
+            autoFocus={autoFocus}
+            value={value}
+            onChange={this.onChange}
+            onKeyDown={this.onKeyDown}
+            onKeyUp={onKeyUp}
+            onFocus={this.onFocus}
+            onBlur={this.onBlur}
+            style={style}
+            aria-autocomplete='list'
+            id={id}
+            maxLength={maxLength}
+            data-testid='autosuggest-input'
+          />
         </div>
-      </Portal>,
-    ];
+        {
+          createPortal(
+            <div
+              style={this.setPortalPosition()}
+              className={classNames({
+                'fixed w-full shadow bg-white dark:bg-slate-800 rounded-lg overflow-hidden my-1': true,
+                hidden: !visible,
+                block: visible,
+              })}
+            >
+              <div className='space-y-0.5'>
+                {suggestions.map(this.renderSuggestion)}
+              </div>
+
+              {this.renderMenu()}
+            </div>,
+            document.body,
+          )
+        }
+      </>
+    );
   }
 
 }

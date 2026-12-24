@@ -10,8 +10,9 @@ interface IPlaceholderStatus {
 }
 
 /** Fake status to display while data is loading. */
-const PlaceholderStatus: React.FC<IPlaceholderStatus> = ({ timeline = false }) => (
+const PlaceholderStatus = React.forwardRef<HTMLDivElement, IPlaceholderStatus>(({ timeline = false }, ref) => (
   <div
+    ref={ref}
     className={classNames({
       'status-placeholder bg-white dark:bg-slate-800': true,
       'shadow-xl dark:shadow-inset sm:rounded-xl px-4 py-6 sm:p-5 from-primary-500/10 dark:from-primary-200/10 to-white dark:via-slate-800 dark:to-slate-800': timeline,
@@ -40,6 +41,6 @@ const PlaceholderStatus: React.FC<IPlaceholderStatus> = ({ timeline = false }) =
       </div>
     </div>
   </div>
-);
+));
 
 export default React.memo(PlaceholderStatus);

@@ -856,6 +856,7 @@
   "preferences.fields.missing_description_modal_label": "Show confirmation dialog before sending a post without media descriptions",
   "preferences.fields.post_language": "Langue de rédaction par défaut",
   "preferences.fields.privacy_label": "Confidentialité par défaut des publications",
+  "preferences.fields.pull_to_refresh_label": "Tirer pour actualiser",
   "preferences.fields.reduce_motion_label": "Reduce motion in animations",
   "preferences.fields.system_font_label": "Use system's default font",
   "preferences.fields.theme": "Thème",

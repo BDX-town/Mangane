@@ -1,6 +1,6 @@
 {
   "name": "mangane-fe",
-  "version": "1.26.3",
+  "version": "1.28.1",
   "displayName": "Mangane",
   "description": "Alternative frontend for Akkoma",
   "homepage": "https://bdx.town",
@@ -114,6 +114,7 @@
     "core-js": "^3.15.2",
     "css-loader": "^6.7.1",
     "cssnano": "^5.1.10",
+    "curseur": "git+https://codeberg.org/Clovis/curseur.git#5c1b9ed4bdbbd295ab7889fcb27e96583b71b6fa",
     "detect-passive-events": "^2.0.0",
     "dom-to-image": "^2.6.0",
     "dotenv": "^8.0.0",

@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.28.1](https://github.com/BDX-town/Mangane/compare/v1.28.0...v1.28.1) (2026-12-22)
+
+## [1.28.0](https://github.com/BDX-town/Mangane/compare/v1.27.0...v1.28.0) (2026-12-22)
+
+
+### Features
+
+* suggestions now appear right under carret ([#494](https://github.com/BDX-town/Mangane/issues/494)) ([05d8e9b](https://github.com/BDX-town/Mangane/commit/05d8e9b1837c30eeda55278f54e61da6ec8fc2c5))
+
+## [1.27.0](https://github.com/BDX-town/Mangane/compare/v1.26.3...v1.27.0) (2026-12-22)
+
+
+### Features
+
+* add option to disable pull to refresh ([#495](https://github.com/BDX-town/Mangane/issues/495)) ([26be5f6](https://github.com/BDX-town/Mangane/commit/26be5f6cb863529d22c52e67ae76b843618851f1))
+
+
+### Bug Fixes
+
+* jump on back on thread ([#498](https://github.com/BDX-town/Mangane/issues/498)) ([087252e](https://github.com/BDX-town/Mangane/commit/087252e1f9d962c9751dafea1f74e822a70aceb4))
+
 ## [1.26.3](https://github.com/BDX-town/Mangane/compare/v1.26.2...v1.26.3) (2026-12-17)
 
 ## 1.26.2 (2026-12-17)

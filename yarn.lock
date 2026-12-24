@@ -7250,6 +7250,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"curseur@git+https://codeberg.org/Clovis/curseur.git#5c1b9ed4bdbbd295ab7889fcb27e96583b71b6fa":
+  version: 0.0.0
+  resolution: "curseur@https://codeberg.org/Clovis/curseur.git#commit=5c1b9ed4bdbbd295ab7889fcb27e96583b71b6fa"
+  peerDependencies:
+    typescript: ^5
+  checksum: 10c0/70daacd5b4074e072e80c51a3c3f6c6ce3568e6cc0780eba18f00250498759b170bc70cd22db3a2d5a07404fa641b670eecfcf33b37251e79d7e3366694987f3
+  languageName: node
+  linkType: hard
+
 "d@npm:1, d@npm:^1.0.1, d@npm:^1.0.2":
   version: 1.0.2
   resolution: "d@npm:1.0.2"
@@ -13209,6 +13218,7 @@ __metadata:
     cross-env: "npm:^7.0.3"
     css-loader: "npm:^6.7.1"
     cssnano: "npm:^5.1.10"
+    curseur: "git+https://codeberg.org/Clovis/curseur.git#5c1b9ed4bdbbd295ab7889fcb27e96583b71b6fa"
     danger: "npm:^11.0.7"
     detect-passive-events: "npm:^2.0.0"
     dom-to-image: "npm:^2.6.0"
