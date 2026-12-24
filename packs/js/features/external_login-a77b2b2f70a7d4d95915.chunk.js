@@ -1,2 +1,0 @@
-"use strict";(self.webpackChunkmangane_fe=self.webpackChunkmangane_fe||[]).push([[31],{1057:function(e,a,n){n.r(a);var f=n(2),u=n(695);a.default=()=>(0,f.A)(u.A,{})}}]);
-//# sourceMappingURL=external_login-a77b2b2f70a7d4d95915.chunk.js.map
