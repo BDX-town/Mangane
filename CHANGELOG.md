@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.29.0](https://github.com/BDX-town/Mangane/compare/v1.28.1...v1.29.0) (2026-12-24)
+
+
+### Features
+
+* remove leftover crypto features ([#496](https://github.com/BDX-town/Mangane/issues/496)) ([5ede1b4](https://github.com/BDX-town/Mangane/commit/5ede1b40072b9c178501df211808049409969b00))
+
+
+### Bug Fixes
+
+* better thread behavior ([#499](https://github.com/BDX-town/Mangane/issues/499)) ([94b0e22](https://github.com/BDX-town/Mangane/commit/94b0e2245b5fa7eff23a139f7b731c2b5d6bb40d))
+
 ## [1.28.1](https://github.com/BDX-town/Mangane/compare/v1.28.0...v1.28.1) (2026-12-22)
 
 ## [1.28.0](https://github.com/BDX-town/Mangane/compare/v1.27.0...v1.28.0) (2026-12-22)
