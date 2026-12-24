@@ -2,6 +2,8 @@ import 'react/jsx-dev-runtime';
 import { Ruisseau } from '@bdxtown/ruisseau';
 import React, { useRef, useCallback, useState, useImperativeHandle, HTMLProps, ReactNode, useLayoutEffect } from 'react';
 
+import getScrollParent from 'soapbox/utils/scroll_parent';
+
 import { Card, Text } from './ui';
 
 interface IScrollableList extends Omit<HTMLProps<HTMLDivElement>, 'onSeeking'> {
@@ -28,13 +30,6 @@ interface IScrollableList extends Omit<HTMLProps<HTMLDivElement>, 'onSeeking'> {
   prepend?: ReactNode,
   onSeeking?: (seeking: boolean) => void,
   start?: number,
-}
-
-function findNearestScrollableAncestor(el: HTMLElement) {
-  if (!el) return undefined;
-  const styles = getComputedStyle(el);
-  if ((styles.overflowY === 'auto' || styles.overflowY === 'scroll')) return el;
-  return findNearestScrollableAncestor(el.parentElement);
 }
 
 const ScrollableList = React.forwardRef<HTMLElement, IScrollableList>(({
@@ -77,7 +72,7 @@ const ScrollableList = React.forwardRef<HTMLElement, IScrollableList>(({
   const [scrollableParent, setScrollableParent] = useState<HTMLElement | null>(null);
   const findScrollableParent = useCallback((e: HTMLElement) => {
     root.current = e;
-    const el = findNearestScrollableAncestor(e?.parentElement);
+    const el = getScrollParent(e?.parentElement);
     setScrollableParent(el || e);
   }, []);
 
