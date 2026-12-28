@@ -82,6 +82,11 @@
   animation-delay: 0s;
 }
 
+/* Makes the spinner follow the surrounding text color. */
+.spinner-current-color .spinner > div::after {
+  background-color: currentColor;
+}
+
 @keyframes spinner {
   0% {
     opacity: 1;

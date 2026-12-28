@@ -13,7 +13,8 @@ interface IFormGroup {
   /** Input hint message. */
   hintText?: React.ReactNode,
   /** Input errors. */
-  errors?: string[]
+  errors?: string[],
+  children ?: React.ReactNode,
 }
 
 /** Input container with label. Renders the child. */

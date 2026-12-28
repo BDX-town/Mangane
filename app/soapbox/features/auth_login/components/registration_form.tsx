@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Map as ImmutableMap } from 'immutable';
 import debounce from 'lodash/debounce';
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useMemo } from 'react';
 import { useIntl, FormattedMessage, defineMessages } from 'react-intl';
 import { Link, useHistory } from 'react-router-dom';
 import { v4 as uuidv4 } from 'uuid';
@@ -10,7 +10,7 @@ import { accountLookup } from 'soapbox/actions/accounts';
 import { register, verifyCredentials } from 'soapbox/actions/auth';
 import { openModal } from 'soapbox/actions/modals';
 import BirthdayInput from 'soapbox/components/birthday_input';
-import { Checkbox, Form, FormGroup, FormActions, Button, Input, Textarea } from 'soapbox/components/ui';
+import { Checkbox, Form, FormGroup, FormActions, Button, Input, Spinner, Textarea } from 'soapbox/components/ui';
 import CaptchaField from 'soapbox/features/auth_login/components/captcha';
 import { useAppSelector, useAppDispatch, useSettings, useFeatures } from 'soapbox/hooks';
 
@@ -51,8 +51,9 @@ const RegistrationForm: React.FC<IRegistrationForm> = ({ inviteToken }) => {
   const supportsAccountLookup = features.accountLookup;
   const birthdayRequired = instance.pleroma.getIn(['metadata', 'birthday_required']);
 
-  const [captchaLoading, setCaptchaLoading] = useState(true);
+  const [captcha, _setCaptcha] = useState<ImmutableMap<string, any> | null | undefined>(undefined);
   const [submissionLoading, setSubmissionLoading] = useState(false);
+  const [awaitingApproval, setAwaitingApproval] = useState(false);
   const [params, setParams] = useState(ImmutableMap<string, any>());
   const [captchaIdempotencyKey, setCaptchaIdempotencyKey] = useState(uuidv4());
   const [usernameUnavailable, setUsernameUnavailable] = useState(false);
@@ -61,42 +62,77 @@ const RegistrationForm: React.FC<IRegistrationForm> = ({ inviteToken }) => {
 
   const source = useRef(axios.CancelToken.source());
 
-  const refreshCancelToken = () => {
+  const refreshCancelToken = useCallback(() => {
     source.current.cancel();
     source.current = axios.CancelToken.source();
     return source.current;
-  };
+  }, []);
 
-  const updateParams = (map: any) => {
-    setParams(params.merge(ImmutableMap(map)));
-  };
+  const paramsRef = useRef(params);
 
-  const onInputChange: React.ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement> = e => {
+  const updateParams = useCallback((map: any) => {
+    const res: ImmutableMap<string, any> = paramsRef.current.merge(ImmutableMap(map));
+    setParams(res);
+    paramsRef.current = res;
+  }, []);
+
+  const setCaptcha = useCallback((captcha: ImmutableMap<string, any> | null | undefined) => {
+    if (captcha) {
+      updateParams({
+        captcha_token: captcha.get('token'),
+        captcha_answer_data: captcha.get('answer_data'),
+      });
+    }
+    _setCaptcha(captcha);
+  }, [updateParams]);
+
+  const onInputChange: React.ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement> = useCallback(e => {
     updateParams({ [e.target.name]: e.target.value });
-  };
+  }, [updateParams]);
 
-  const onUsernameChange: React.ChangeEventHandler<HTMLInputElement> = e => {
+  const _usernameAvailable = useMemo(() => {
+    return debounce(username => {
+      if (!supportsAccountLookup) return;
+
+      const source = refreshCancelToken();
+
+      dispatch(accountLookup(username, source.token))
+        .then(account => {
+          setUsernameUnavailable(!!account);
+        })
+        .catch((error) => {
+          if (error.response?.status === 404) {
+            setUsernameUnavailable(false);
+          }
+        });
+
+    }, 1000, { trailing: true });
+  }, [dispatch, refreshCancelToken, supportsAccountLookup]);
+
+  const usernameAvailable = useCallback(_usernameAvailable, [_usernameAvailable]);
+
+  const onUsernameChange: React.ChangeEventHandler<HTMLInputElement> = useCallback(e => {
     updateParams({ username: e.target.value });
     setUsernameUnavailable(false);
     source.current.cancel();
 
     usernameAvailable(e.target.value);
-  };
+  }, [updateParams, setUsernameUnavailable, usernameAvailable]);
 
-  const onCheckboxChange: React.ChangeEventHandler<HTMLInputElement> = e => {
+  const onCheckboxChange: React.ChangeEventHandler<HTMLInputElement> = useCallback(e => {
     updateParams({ [e.target.name]: e.target.checked });
-  };
+  }, [updateParams]);
 
-  const onPasswordChange: React.ChangeEventHandler<HTMLInputElement> = e => {
+  const onPasswordChange: React.ChangeEventHandler<HTMLInputElement> = useCallback(e => {
     const password = e.target.value;
     onInputChange(e);
 
     if (password === passwordConfirmation) {
       setPasswordMismatch(false);
     }
-  };
+  }, [onInputChange, passwordConfirmation]);
 
-  const onPasswordConfirmChange: React.ChangeEventHandler<HTMLInputElement> = e => {
+  const onPasswordConfirmChange: React.ChangeEventHandler<HTMLInputElement> = useCallback(e => {
     const password = params.get('password', '');
     const passwordConfirmation = e.target.value;
     setPasswordConfirmation(passwordConfirmation);
@@ -104,17 +140,22 @@ const RegistrationForm: React.FC<IRegistrationForm> = ({ inviteToken }) => {
     if (password === passwordConfirmation) {
       setPasswordMismatch(false);
     }
-  };
+  }, [params]);
 
-  const onPasswordConfirmBlur: React.ChangeEventHandler<HTMLInputElement> = () => {
+  const passwordsMatch = useCallback(() => {
+    return params.get('password', '') === passwordConfirmation;
+  }, [params, passwordConfirmation]);
+
+
+  const onPasswordConfirmBlur: React.ChangeEventHandler<HTMLInputElement> = useCallback(() => {
     setPasswordMismatch(!passwordsMatch());
-  };
+  }, [passwordsMatch, setPasswordMismatch]);
 
-  const onBirthdayChange = (birthday: string) => {
+  const onBirthdayChange = useCallback((birthday: string) => {
     updateParams({ birthday });
-  };
+  }, [updateParams]);
 
-  const launchModal = () => {
+  const launchModal = useCallback(() => {
     const message = (<>
       {needsConfirmation && <p>
         <FormattedMessage
@@ -129,50 +170,41 @@ const RegistrationForm: React.FC<IRegistrationForm> = ({ inviteToken }) => {
         /></p>}
     </>);
 
+    let heading: string | undefined;
+    if (needsConfirmation) {
+      heading = intl.formatMessage(messages.needsConfirmationHeader);
+    } else if (needsApproval) {
+      heading = intl.formatMessage(messages.needsApprovalHeader);
+    }
+
     dispatch(openModal('CONFIRM', {
       icon: require('@tabler/icons/check.svg'),
-      heading: needsConfirmation
-        ? intl.formatMessage(messages.needsConfirmationHeader)
-        : needsApproval
-          ? intl.formatMessage(messages.needsApprovalHeader)
-          : undefined,
+      heading,
       message,
       confirm: intl.formatMessage(messages.close),
     }));
-  };
+  }, [needsConfirmation, needsApproval, params, dispatch, intl]);
 
-  const postRegisterAction = ({ access_token }: any) => {
+  const postRegisterAction = useCallback(({ access_token }: any) => {
     if (needsConfirmation || needsApproval) {
+      // The form stays disabled, but there is nothing left to wait for.
+      setAwaitingApproval(true);
       return launchModal();
     } else {
       return dispatch(verifyCredentials(access_token)).then(() => {
         history.push('/');
       });
     }
-  };
+  }, [needsConfirmation, needsApproval, launchModal, dispatch, history]);
 
-  const passwordsMatch = () => {
-    return params.get('password', '') === passwordConfirmation;
-  };
+  const refreshCaptcha = useCallback(() => {
+    setCaptchaIdempotencyKey(uuidv4());
+    updateParams({ captcha_solution: '' });
+  }, [setCaptchaIdempotencyKey, updateParams]);
 
-  const usernameAvailable = useCallback(debounce(username => {
-    if (!supportsAccountLookup) return;
 
-    const source = refreshCancelToken();
 
-    dispatch(accountLookup(username, source.token))
-      .then(account => {
-        setUsernameUnavailable(!!account);
-      })
-      .catch((error) => {
-        if (error.response?.status === 404) {
-          setUsernameUnavailable(false);
-        }
-      });
-
-  }, 1000, { trailing: true }), []);
-
-  const onSubmit: React.FormEventHandler = () => {
+  const onSubmit: React.FormEventHandler = useCallback(() => {
     if (!passwordsMatch()) {
       setPasswordMismatch(true);
       return;
@@ -194,32 +226,13 @@ const RegistrationForm: React.FC<IRegistrationForm> = ({ inviteToken }) => {
       .then(postRegisterAction)
       .catch(() => {
         setSubmissionLoading(false);
-        refreshCaptcha();
       });
-  };
 
-  const onCaptchaClick: React.MouseEventHandler = () => {
+    // The captcha just sent is used up: fetch the next one now, in case of error.
     refreshCaptcha();
-  };
+  }, [passwordsMatch, params, dispatch, postRegisterAction, locale, inviteToken, refreshCaptcha]);
 
-  const onFetchCaptcha = (captcha: ImmutableMap<string, any>) => {
-    setCaptchaLoading(false);
-    updateParams({
-      captcha_token: captcha.get('token'),
-      captcha_answer_data: captcha.get('answer_data'),
-    });
-  };
-
-  const onFetchCaptchaFail = () => {
-    setCaptchaLoading(false);
-  };
-
-  const refreshCaptcha = () => {
-    setCaptchaIdempotencyKey(uuidv4());
-    updateParams({ captcha_solution: '' });
-  };
-
-  const isLoading = captchaLoading || submissionLoading;
+  const isLoading = captcha === undefined || submissionLoading;
 
   return (
     <Form onSubmit={onSubmit} data-testid='registrations-open'>
@@ -308,10 +321,9 @@ const RegistrationForm: React.FC<IRegistrationForm> = ({ inviteToken }) => {
         )}
 
         <CaptchaField
-          onFetch={onFetchCaptcha}
-          onFetchFail={onFetchCaptchaFail}
+          captcha={captcha}
+          setCaptcha={setCaptcha}
           onChange={onInputChange}
-          onClick={onCaptchaClick}
           idempotencyKey={captchaIdempotencyKey}
           name='captcha_solution'
           value={params.get('captcha_solution', '')}
@@ -340,6 +352,11 @@ const RegistrationForm: React.FC<IRegistrationForm> = ({ inviteToken }) => {
 
         <FormActions>
           <Button type='submit'>
+            {submissionLoading && !awaitingApproval && (
+              <span className='mr-2 spinner-current-color' data-testid='signup-spinner'>
+                <Spinner size={16} withText={false} />
+              </span>
+            )}
             <FormattedMessage id='registration.sign_up' defaultMessage='Sign up' />
           </Button>
         </FormActions>
