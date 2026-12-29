@@ -1,5 +1,5 @@
 import { Map as ImmutableMap } from 'immutable';
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import { useIntl, defineMessages, FormattedMessage } from 'react-intl';
 
 import { fetchCaptcha } from 'soapbox/actions/auth';
@@ -17,10 +17,9 @@ const messages = defineMessages({
 interface ICaptchaField {
   name?: string,
   value: string,
+  captcha?: ImmutableMap<string, any>,
+  setCaptcha?: (captcha) => void,
   onChange?: React.ChangeEventHandler<HTMLInputElement>,
-  onFetch?: (captcha: ImmutableMap<string, any>) => void,
-  onFetchFail?: (error: Error) => void,
-  onClick?: React.MouseEventHandler,
   refreshInterval?: number,
   idempotencyKey: string,
 }
@@ -29,52 +28,41 @@ const CaptchaField: React.FC<ICaptchaField> = ({
   name,
   value,
   onChange = noOp,
-  onFetch = noOp,
-  onFetchFail = noOp,
-  onClick = noOp,
   refreshInterval = 5 * 60 * 1000, // 5 minutes, Pleroma default
   idempotencyKey,
+  captcha,
+  setCaptcha,
 }) => {
   const dispatch = useAppDispatch();
 
-  const [captcha, setCaptcha] = useState(ImmutableMap<string, any>());
-  const [refresh, setRefresh] = useState<NodeJS.Timer | undefined>(undefined);
-
-  const getCaptcha = () => {
-    dispatch(fetchCaptcha()).then((response: AxiosResponse) => {
+  const getCaptcha = useCallback(async() => {
+    if (setCaptcha) setCaptcha(undefined);
+    try {
+      const response: AxiosResponse = await dispatch(fetchCaptcha());
       const captcha = ImmutableMap<string, any>(response.data);
       setCaptcha(captcha);
-      onFetch(captcha);
-    }).catch((error: Error) => {
-      onFetchFail(error);
-    });
-  };
-
-  const startRefresh = () => {
-    if (refreshInterval) {
-      const newRefresh = setInterval(getCaptcha, refreshInterval);
-      setRefresh(newRefresh);
+    } catch (e) {
+      console.error(e);
+      if (setCaptcha) setCaptcha(null);
     }
-  };
+  }, [dispatch, setCaptcha]);
 
-  const endRefresh = () => {
-    if (refresh) {
-      clearInterval(refresh);
-    }
-  };
+  const onClick: React.MouseEventHandler = useCallback(() => {
+    getCaptcha();
+  }, [getCaptcha]);
 
   useEffect(() => {
     getCaptcha();
-    endRefresh();
-    startRefresh(); // Refresh periodically
-
+    let refresh;
+    if (refreshInterval) refresh = setInterval(getCaptcha, refreshInterval);
     return () => {
-      endRefresh();
+      if (refresh) clearInterval(refresh);
     };
-  }, [idempotencyKey]);
+  }, [getCaptcha, refreshInterval, idempotencyKey]);
 
-  switch (captcha.get('type')) {
+  switch (captcha?.get('type')) {
     case 'native':
+    case 'kocaptcha':
       return (
         <div>
           <Text>

@@ -1,8 +1,10 @@
 import { isLoggedIn } from 'soapbox/utils/auth';
 import { getFeatures } from 'soapbox/utils/features';
+import { getRegistrationErrors } from 'soapbox/utils/registration_errors';
 
 import api, { getLinks } from '../api';
 
+import { showAlert } from './alerts';
 import {
   importFetchedAccount,
   importFetchedAccounts,
@@ -138,7 +140,10 @@ const createAccount = (params: Record<string, any>) =>
     return api(getState, 'app').post('/api/v1/accounts', params).then(({ data: token }) => {
       return dispatch({ type: ACCOUNT_CREATE_SUCCESS, params, token });
     }).catch(error => {
-      dispatch({ type: ACCOUNT_CREATE_FAIL, error, params });
+      const errors = getRegistrationErrors(error.response?.data?.error);
+      // Replace the generic alert, which would show the raw server error.
+      dispatch({ type: ACCOUNT_CREATE_FAIL, error, params, skipAlert: errors.length > 0 });
+      errors.forEach(message => dispatch(showAlert('', message, 'error')));
       throw error;
     });
   };
